@@ -24,6 +24,30 @@
           "value": "Lean 命题明确所有正长度闭区间上的统计量，覆盖零恰为端点的情形。它保留有序对两个位置的重数和零差值处的极限点质量。"
         }
       },
+      "review": {
+        "boundary_cases": "The height cutoff excludes ordinate zero and includes ordinates equal to the cutoff. The two gap inequalities are inclusive. Zero at either end of the gap interval contributes the point mass. The continuous density takes value zero there.",
+        "correspondence": {
+          "conclusion": "The normalized pair count tends to the integral of one minus the squared sinc at pi times the gap, plus one exactly when the closed gap interval contains zero.",
+          "correspondence": "The inner complex point supplies the first ordinate in the manuscript and the outer real index supplies the second. The Lean upper and lower cutoffs, normalization and limit reproduce equation (12).",
+          "definitions": "The count uses both positive ordinates up to the height cutoff. The two factors in each weight are the analytic orders at the two critical-line points, as prescribed by the repeated-ordinate convention on page 191.",
+          "hypotheses": "Page 181 assumes the Riemann hypothesis throughout. Page 183 requires the lower endpoint to be strictly smaller than the upper endpoint.",
+          "reviewer": "site-review-97xOAqLO2uZJk3EAmHV4TMnOU-Prvd5YMKmkz6PHjls",
+          "scope": "The fixed upstream main declaration restricts the lower endpoint to be strictly positive. Equation (12) also covers negative intervals and intervals that meet zero. The upstream general-interval declaration includes singleton intervals, while page 183 specifies positive length. Goldston, Lee, Schettler and Suriajaya use a strictly positive gap in their later cumulative formulation.",
+          "source_statement": "Montgomery states the conjecture for fixed real endpoints on printed page 183. Equation (12) and the paragraph following it on page 184 give the inclusively bounded pair count and the zero-gap term."
+        },
+        "dependencies": "The frozen target uses Mathlib's zeta function, Riemann hypothesis, analytic vanishing order, finite-support sum, real sinc, interval integral and order-topology limit. The review checked their source definitions and rendered all thirty-six frozen formula occurrences with KaTeX 0.19.1.",
+        "domains": "The endpoints, height and ordinates are real. The nested sums use a real ordinate and a complex point on the critical line. The limit uses the real-valued normalization of the natural-number count.",
+        "evidence": {
+          "audit_sha256": "7f5181f7e5725ff32ae8e0c5f5656c79bd7c167a64360a67d9c201b42844efc1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8b869f6ab43954a0209cdf8cf1aa379ab7cf0b1906c069652999478e1f545d7a"
+        },
+        "nonvacuity": "Analyticity away from the pole and isolation of zeros give finite support on each bounded critical-line segment. The normalization is positive for heights at least two. The continuous density is positive on every nonzero gap, so every eligible interval has a positive limiting coefficient.",
+        "preparer": "site-publication-b93df1e19bccbe3995a7eac55f5df8c56609f562",
+        "reviewer": "site-review-97xOAqLO2uZJk3EAmHV4TMnOU-Prvd5YMKmkz6PHjls",
+        "source_sha256": "850bb65a35d843f0b6d5cc98e93c115cff1a0283b295e3406acf03220634ba85",
+        "target_digest": "1da5b11137101b6fdbc3b3e6e37ec15ff5a3cbe182def20652ad7252416fc9d7"
+      },
       "source": {
         "authors": [
           "Hugh L. Montgomery"
@@ -34,7 +58,7 @@
         "revision": "b93df1e19bccbe3995a7eac55f5df8c56609f562",
         "sha256": "850bb65a35d843f0b6d5cc98e93c115cff1a0283b295e3406acf03220634ba85"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1da5b11137101b6fdbc3b3e6e37ec15ff5a3cbe182def20652ad7252416fc9d7"
     }
   }
