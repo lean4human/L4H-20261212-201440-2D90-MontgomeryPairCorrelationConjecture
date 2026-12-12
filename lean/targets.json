@@ -31,8 +31,8 @@
         "locator": "Montgomery (1973), Section 1, pages 183–184, Conjecture and equation (12). Page 181 gives the standing Riemann hypothesis and page 191 gives the multiplicity convention.",
         "path": "README.md",
         "prior_credit": "Hugh L. Montgomery formulated the conjecture and proved the Fourier asymptotic in a restricted frequency range. Freeman J. Dyson identified the matching random matrix statistic. Andrew M. Odlyzko tested the prediction numerically.",
-        "revision": "ff2d242aac2accdfe97a4cab2192db9ab7d13ed7",
-        "sha256": "40a18e9814ec2a1130b405374c89f37bb205e1d0e8e94c690cf520b644d6c7c0"
+        "revision": "b93df1e19bccbe3995a7eac55f5df8c56609f562",
+        "sha256": "850bb65a35d843f0b6d5cc98e93c115cff1a0283b295e3406acf03220634ba85"
       },
       "state": "preparing",
       "target_digest": "1da5b11137101b6fdbc3b3e6e37ec15ff5a3cbe182def20652ad7252416fc9d7"
