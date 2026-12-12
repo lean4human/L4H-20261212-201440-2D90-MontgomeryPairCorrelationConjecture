@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Assume the Riemann hypothesis. Each nontrivial zero is of the form $\\tfrac12+i\\gamma$ with $\\gamma\\in\\mathbb{R}$.",
+      "id": "riemann-hypothesis",
+      "lean_fragment": "RiemannHypothesis →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every pair of fixed real numbers $\\alpha<\\beta$ satisfy",
+      "id": "fixed-real-endpoints",
+      "lean_fragment": "∀ α β : ℝ, α < β →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $T\\ge 2$, let $C_T(\\alpha,\\beta)$ count ordered pairs $(\\gamma,\\gamma')$ of ordinates of nontrivial zeros of $\\zeta(s)$ for which $0<\\gamma,\\gamma'\\le T$ and",
+      "id": "pair-domain",
+      "lean_fragment": "∑ᶠ γ ∈ Set.Ioc (0 : ℝ) T,\n        multiplicity γ *\n          (∑ᶠ s ∈ {s : ℂ | s.re = 1 / 2 ∧ s.im ∈ Set.Ioc (0 : ℝ) T",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\[\n\\frac{2\\pi\\alpha}{\\log T}\\le \\gamma-\\gamma'\\le\\frac{2\\pi\\beta}{\\log T}.\n\\]",
+      "id": "scaled-difference",
+      "lean_fragment": "2 * Real.pi * α / Real.log T ≤ s.im - γ ∧\n            s.im - γ ≤ 2 * Real.pi * β / Real.log T",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Count each zero with its multiplicity in each position.",
+      "id": "multiplicity",
+      "lean_fragment": "let multiplicity : ℝ → ℕ := fun γ =>\n      analyticOrderNatAt riemannZeta ((1 / 2 : ℂ) + Complex.I * (γ : ℂ))\n    let pairCount : ℝ → ℕ := fun T =>\n      ∑ᶠ γ ∈ Set.Ioc (0 : ℝ) T,\n        multiplicity γ *\n          (∑ᶠ s ∈ {s : ℂ | s.re = 1 / 2 ∧ s.im ∈ Set.Ioc (0 : ℝ) T ∧\n            2 * Real.pi * α / Real.log T ≤ s.im - γ ∧\n            s.im - γ ≤ 2 * Real.pi * β / Real.log T},\n            analyticOrderNatAt riemannZeta s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lim_{T\\to\\infty}\\frac{C_T(\\alpha,\\beta)}{(T/(2\\pi))\\log T}",
+      "id": "normalized-limit",
+      "lean_fragment": "Filter.Tendsto\n      (fun T : ℝ => (pairCount T : ℝ) / ((T / (2 * Real.pi)) * Real.log T))\n      Filter.atTop",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "=\\int_\\alpha^\\beta\\left(1-\\left(\\frac{\\sin(\\pi u)}{\\pi u}\\right)^2\\right)\\,du+\\delta(\\alpha,\\beta)?\n\\]\nThe quotient $\\sin(\\pi u)/(\\pi u)$ takes its continuous value $1$ at $u=0$.",
+      "id": "sine-kernel",
+      "lean_fragment": "∫ u in α..β, (1 - Real.sinc (Real.pi * u) ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The term $\\delta(\\alpha,\\beta)$ is $1$ if $0\\in[\\alpha,\\beta]$ and $0$ otherwise.",
+      "id": "mass-at-zero",
+      "lean_fragment": "@ite ℝ ((0 : ℝ) ∈ Set.Icc α β)\n          (Classical.propDecidable ((0 : ℝ) ∈ Set.Icc α β)) 1 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b93df1e19bccbe3995a7eac55f5df8c56609f562",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the limiting count of ordered pairs on every fixed closed interval of positive length under the Riemann hypothesis. It retains multiplicity in each position, the continuous sine-kernel density, and the mass at zero even when zero is an endpoint.",
+      "credit": "Hugh L. Montgomery stated the conjecture in 1973 and proved a restricted Fourier asymptotic. Freeman J. Dyson recognized the matching random matrix statistic. Andrew M. Odlyzko tested the prediction numerically in two height ranges.",
+      "motivation": "Rescaling by the mean spacing lets us compare the distribution of gaps between zeta zeros at different heights. The conjectured density is the same as the two-point density for large random Hermitian matrices.",
+      "statement": "For $T\\ge 2$, let $C_T(\\alpha,\\beta)$ count ordered pairs $(\\gamma,\\gamma')$ of ordinates of nontrivial zeros of $\\zeta(s)$ for which $0<\\gamma,\\gamma'\\le T$ and\n\\[\n\\frac{2\\pi\\alpha}{\\log T}\\le \\gamma-\\gamma'\\le\\frac{2\\pi\\beta}{\\log T}.\n\\]\nCount each zero with its multiplicity in each position. A pair at the same ordinate is included when $0\\in[\\alpha,\\beta]$.\n\nDoes every pair of fixed real numbers $\\alpha<\\beta$ satisfy\n\\[\n\\lim_{T\\to\\infty}\\frac{C_T(\\alpha,\\beta)}{(T/(2\\pi))\\log T}\n=\\int_\\alpha^\\beta\\left(1-\\left(\\frac{\\sin(\\pi u)}{\\pi u}\\right)^2\\right)\\,du+\\delta(\\alpha,\\beta)?\n\\]\nThe quotient $\\sin(\\pi u)/(\\pi u)$ takes its continuous value $1$ at $u=0$. The term $\\delta(\\alpha,\\beta)$ is $1$ if $0\\in[\\alpha,\\beta]$ and $0$ otherwise.",
+      "title": "Montgomery’s Pair Correlation Conjecture"
+    },
+    "zh": {
+      "contribution": "Lean 目标在黎曼猜想下给出每个固定正长度闭区间上有序零点对计数的极限。它保留每个位置的零点重数和连续的正弦核密度。零恰为端点时，极限仍计入零差值处的点质量。",
+      "credit": "休·蒙哥马利于一九七三年提出猜想，并证明了有限频率范围内的傅里叶渐近式。弗里曼·戴森指出了相同的随机矩阵统计量。安德鲁·奥德利兹科在两段零点范围内进行了数值检验。",
+      "motivation": "用平均间距归一化，可以比较黎曼泽塔函数零点在不同高度的间距分布。猜想给出的密度与大型随机厄米矩阵特征值的二点关联密度相同。",
+      "statement": "对 $T\\ge 2$，令 $C_T(\\alpha,\\beta)$ 计数黎曼泽塔函数 $\\zeta(s)$ 的非平凡零点纵坐标所成的有序对 $(\\gamma,\\gamma')$，其中 $0<\\gamma,\\gamma'\\le T$，且\n\\[\n\\frac{2\\pi\\alpha}{\\log T}\\le \\gamma-\\gamma'\\le\\frac{2\\pi\\beta}{\\log T}.\n\\]\n每个位置均按零点重数计数。当 $0\\in[\\alpha,\\beta]$ 时，计入纵坐标相同的对。\n\n对于任意固定的实数 $\\alpha<\\beta$，是否都有\n\\[\n\\lim_{T\\to\\infty}\\frac{C_T(\\alpha,\\beta)}{(T/(2\\pi))\\log T}\n=\\int_\\alpha^\\beta\\left(1-\\left(\\frac{\\sin(\\pi u)}{\\pi u}\\right)^2\\right)\\,du+\\delta(\\alpha,\\beta)?\n\\]\n商 $\\sin(\\pi u)/(\\pi u)$ 在 $u=0$ 处按连续延拓取值 $1$。当 $0\\in[\\alpha,\\beta]$ 时，$\\delta(\\alpha,\\beta)$ 取 $1$，其余情形取 $0$。",
+      "title": "蒙哥马利对关联猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-201440-2D90-MontgomeryPairCorrelationConjecture",
+  "review_scope": {
+    "boundary_cases": "The height cutoff excludes ordinate zero and includes ordinates equal to the cutoff. The two gap inequalities are inclusive. Zero at either end of the gap interval contributes the point mass. The continuous density takes value zero there.",
+    "correspondence": {
+      "conclusion": "The normalized pair count tends to the integral of one minus the squared sinc at pi times the gap, plus one exactly when the closed gap interval contains zero.",
+      "correspondence": "The inner complex point supplies the first ordinate in the manuscript and the outer real index supplies the second. The Lean upper and lower cutoffs, normalization and limit reproduce equation (12).",
+      "definitions": "The count uses both positive ordinates up to the height cutoff. The two factors in each weight are the analytic orders at the two critical-line points, as prescribed by the repeated-ordinate convention on page 191.",
+      "hypotheses": "Page 181 assumes the Riemann hypothesis throughout. Page 183 requires the lower endpoint to be strictly smaller than the upper endpoint.",
+      "reviewer": "site-review-97xOAqLO2uZJk3EAmHV4TMnOU-Prvd5YMKmkz6PHjls",
+      "scope": "The fixed upstream main declaration restricts the lower endpoint to be strictly positive. Equation (12) also covers negative intervals and intervals that meet zero. The upstream general-interval declaration includes singleton intervals, while page 183 specifies positive length. Goldston, Lee, Schettler and Suriajaya use a strictly positive gap in their later cumulative formulation.",
+      "source_statement": "Montgomery states the conjecture for fixed real endpoints on printed page 183. Equation (12) and the paragraph following it on page 184 give the inclusively bounded pair count and the zero-gap term."
+    },
+    "dependencies": "The frozen target uses Mathlib's zeta function, Riemann hypothesis, analytic vanishing order, finite-support sum, real sinc, interval integral and order-topology limit. The review checked their source definitions and rendered all thirty-six frozen formula occurrences with KaTeX 0.19.1.",
+    "domains": "The endpoints, height and ordinates are real. The nested sums use a real ordinate and a complex point on the critical line. The limit uses the real-valued normalization of the natural-number count.",
+    "nonvacuity": "Analyticity away from the pole and isolation of zeros give finite support on each bounded critical-line segment. The normalization is positive for heights at least two. The continuous density is positive on every nonzero gap, so every eligible interval has a positive limiting coefficient.",
+    "preparer": "site-publication-b93df1e19bccbe3995a7eac55f5df8c56609f562",
+    "reviewer": "site-review-97xOAqLO2uZJk3EAmHV4TMnOU-Prvd5YMKmkz6PHjls",
+    "source_sha256": "850bb65a35d843f0b6d5cc98e93c115cff1a0283b295e3406acf03220634ba85",
+    "target_digest": "1da5b11137101b6fdbc3b3e6e37ec15ff5a3cbe182def20652ad7252416fc9d7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hugh L. Montgomery"
+    ],
+    "locator": "Montgomery (1973), Section 1, pages 183–184, Conjecture and equation (12). Page 181 gives the standing Riemann hypothesis and page 191 gives the multiplicity convention.",
+    "path": "README.md",
+    "prior_credit": "Hugh L. Montgomery formulated the conjecture and proved the Fourier asymptotic in a restricted frequency range. Freeman J. Dyson identified the matching random matrix statistic. Andrew M. Odlyzko tested the prediction numerically.",
+    "revision": "b93df1e19bccbe3995a7eac55f5df8c56609f562",
+    "sha256": "850bb65a35d843f0b6d5cc98e93c115cff1a0283b295e3406acf03220634ba85"
+  },
+  "source_digest": "850bb65a35d843f0b6d5cc98e93c115cff1a0283b295e3406acf03220634ba85",
+  "sources": {
+    "README.md": {
+      "sha256": "850bb65a35d843f0b6d5cc98e93c115cff1a0283b295e3406acf03220634ba85"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nRiemannHypothesis →\n  ∀ α β : ℝ, α < β →\n    let multiplicity : ℝ → ℕ := fun γ =>\n      analyticOrderNatAt riemannZeta ((1 / 2 : ℂ) + Complex.I * (γ : ℂ))\n    let pairCount : ℝ → ℕ := fun T =>\n      ∑ᶠ γ ∈ Set.Ioc (0 : ℝ) T,\n        multiplicity γ *\n          (∑ᶠ s ∈ {s : ℂ | s.re = 1 / 2 ∧ s.im ∈ Set.Ioc (0 : ℝ) T ∧\n            2 * Real.pi * α / Real.log T ≤ s.im - γ ∧\n            s.im - γ ≤ 2 * Real.pi * β / Real.log T},\n            analyticOrderNatAt riemannZeta s)\n    Filter.Tendsto\n      (fun T : ℝ => (pairCount T : ℝ) / ((T / (2 * Real.pi)) * Real.log T))\n      Filter.atTop\n      (nhds ((∫ u in α..β, (1 - Real.sinc (Real.pi * u) ^ 2)) +\n        @ite ℝ ((0 : ℝ) ∈ Set.Icc α β)\n          (Classical.propDecidable ((0 : ℝ) ∈ Set.Icc α β)) 1 0))\n)\n",
+    "state": "preparing",
+    "target_digest": "1da5b11137101b6fdbc3b3e6e37ec15ff5a3cbe182def20652ad7252416fc9d7"
+  },
+  "target_id": "proposition"
+}

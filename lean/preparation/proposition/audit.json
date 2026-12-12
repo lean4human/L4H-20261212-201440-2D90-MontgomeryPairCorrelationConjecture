@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The positive ordinate cutoff excludes the trivial real zeros and the real pole.",
+      "clause": "riemann-hypothesis",
+      "conclusion": "Every positive ordinate of a nontrivial zero then identifies a unique complex point on the critical line.",
+      "definitions": "Mathlib assigns real part one half to each zero outside the trivial zeros and the pole.",
+      "dependencies": "The hypothesis and the counted function both refer to Mathlib's riemannZeta.",
+      "hypotheses": "Montgomery assumes the Riemann hypothesis throughout on page 181.",
+      "nonvacuity": "The assumption constrains the zeros used in the count and leaves the gap limit to be established.",
+      "quantifiers": "The implication places the same Riemann hypothesis before every choice of real endpoints.",
+      "scope_and_credit": "This is the standing hypothesis of the 1973 statement. The 2026 paper explicitly treats a vertical-gap conjecture without assuming it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Negative intervals and intervals with zero at either end are included. Equal endpoints are outside the stated range.",
+      "clause": "fixed-real-endpoints",
+      "conclusion": "The target gives the asymptotic for every interval covered by that quantifier.",
+      "definitions": "The endpoint inequality selects a closed interval of positive length.",
+      "dependencies": "The endpoint binders use the ordinary strict order on the real numbers.",
+      "hypotheses": "Page 183 says “For fixed α < β” and imposes no sign condition.",
+      "nonvacuity": "The intervals from one to two and from minus one to zero both satisfy the hypothesis.",
+      "quantifiers": "The two real endpoints are universally quantified outside the limit and held fixed as the height grows.",
+      "scope_and_credit": "The fixed upstream main declaration has a strictly positive lower endpoint. Its general-interval declaration also quantifies over singletons. The frozen target follows the bounds printed on page 183.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both height intervals exclude ordinate zero and include the upper height.",
+      "clause": "pair-domain",
+      "conclusion": "The product and the nested sum count ordered pairs without identifying a pair with its reversal.",
+      "definitions": "The outer index is the second ordinate in the manuscript. The imaginary part of the inner point is the first.",
+      "dependencies": "The count uses Set.Ioc, complex real and imaginary parts, and finite-support sums.",
+      "hypotheses": "Under the Riemann hypothesis the critical-line condition includes all eligible nontrivial zeros.",
+      "nonvacuity": "A bounded closed segment on the critical line contains only finitely many zeta zeros.",
+      "quantifiers": "For each height, the outer sum ranges over real ordinates and the inner sum ranges over complex points.",
+      "scope_and_credit": "The two height restrictions are the first two summation conditions in equation (12) on page 184.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A pair at either scaled endpoint is counted. A zero gap passes precisely when the endpoints bracket zero inclusively.",
+      "clause": "scaled-difference",
+      "conclusion": "The conjunction is equivalent to membership of the normalized signed gap in the closed interval.",
+      "definitions": "The signed gap is the inner imaginary part minus the outer ordinate.",
+      "dependencies": "The factors use Mathlib's real pi and natural logarithm.",
+      "hypotheses": "For heights at least two, the logarithm is positive and the rescaling preserves the inequality directions.",
+      "nonvacuity": "The lower bound is strictly below the upper bound at every height at least two.",
+      "quantifiers": "For every candidate pair, the two inequalities use the same fixed endpoints and the same height.",
+      "scope_and_credit": "The sign order and the two inclusive cutoffs are those of equation (12). Goldston and coauthors use strictly positive gaps in their cumulative count in Section 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A simple zero contributes weight one on the diagonal. A zero of multiplicity m contributes m squared when its diagonal pair is eligible.",
+      "clause": "multiplicity",
+      "conclusion": "The two multiplicity factors count every choice of a zero copy in the first and second positions.",
+      "definitions": "The natural analytic order gives the order of vanishing at each critical-line point and is zero at a nonzero value of zeta.",
+      "dependencies": "The inner finite-support sum expands upstream Complex.zeroCountOn. The outer vanishing order expands its singleton instance.",
+      "hypotheses": "The critical line avoids the pole. Analyticity on the connected complement of the pole and the nonzero value at zero rule out local identical vanishing.",
+      "nonvacuity": "Zeta zeros are isolated on the compact critical-line segment. The sums therefore avoid the infinite-support default value.",
+      "quantifiers": "Every permissible pair of distinct ordinates receives the product of their zero multiplicities. The same rule applies at equal ordinates.",
+      "scope_and_credit": "Page 191 counts ordinates with repetitions and explicitly computes the square of the multiplicity for a diagonal pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quotient is evaluated at positive denominators throughout the eventual height range.",
+      "clause": "normalized-limit",
+      "conclusion": "The quotient tends to the coefficient of the normalizing factor in equation (12).",
+      "definitions": "The numerator is the real cast of the natural-number count. The denominator is height times its logarithm divided by twice pi.",
+      "dependencies": "Filter.Tendsto at Filter.atTop and into nhds expresses the ordinary real limit.",
+      "hypotheses": "The cutoff height of at least two holds eventually at the real atTop filter.",
+      "nonvacuity": "The density is continuous and strictly positive away from zero. Its integral over every interval of positive length gives a positive coefficient, so the ratio limit is equivalent to the printed asymptotic.",
+      "quantifiers": "Only the height tends to infinity. The endpoints and the Riemann hypothesis are fixed.",
+      "scope_and_credit": "The normalization and the height limit are those of the 1973 equation (12).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the sinc is one and the density is zero. At one the density is one.",
+      "clause": "sine-kernel",
+      "conclusion": "The integral is exactly the continuous contribution in equation (12).",
+      "definitions": "Real.sinc at pi times the variable is the continuous sine quotient with that same argument.",
+      "dependencies": "Mathlib's sinc_zero and sinc_of_ne_zero give the two values. The interval integral uses real volume.",
+      "hypotheses": "The interval has positive length, and the continuous kernel is integrable on it.",
+      "nonvacuity": "The square is strictly less than one away from zero, so this term contributes on every interval of positive length.",
+      "quantifiers": "The integration variable runs from the fixed lower endpoint to the fixed upper endpoint.",
+      "scope_and_credit": "Page 184 gives this density and credits Freeman J. Dyson with recognizing the matching random matrix statistic.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Intervals from zero to one and from minus one to zero both receive one. The interval from one to two receives zero.",
+      "clause": "mass-at-zero",
+      "conclusion": "The point mass adds one exactly when the interval contains zero.",
+      "definitions": "Set.Icc contains its endpoints. The conditional yields the real value one or zero.",
+      "dependencies": "The conditional uses classical decidability of membership in Set.Icc.",
+      "hypotheses": "The term is under the same Riemann hypothesis and positive-length condition as the integral.",
+      "nonvacuity": "The mass records the contribution of equal ordinates on the scale of the normalized count. The integral handles the continuous density.",
+      "quantifiers": "For each fixed interval, the indicator tests membership of the single gap value zero.",
+      "scope_and_credit": "Equation (12) defines the indicator immediately below the formula on page 184. The strictly positive upstream restriction makes it vanish.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8b869f6ab43954a0209cdf8cf1aa379ab7cf0b1906c069652999478e1f545d7a",
+  "repository": "lean4human/L4H-20261212-201440-2D90-MontgomeryPairCorrelationConjecture",
+  "reviewer_operation": "site-review-97xOAqLO2uZJk3EAmHV4TMnOU-Prvd5YMKmkz6PHjls",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The 1973 conjecture begins on printed page 183 and continues as equation (12) on page 184. Page 181 supplies the standing Riemann hypothesis. Page 191 supplies the repeated-ordinate convention and the squared diagonal weight. The frozen statements and target cover both height cutoffs, the two inclusive gap cutoffs, the normalization, the continuous density and the point mass. The fixed upstream main declaration is the strictly positive special case. Its general-interval declaration agrees on positive-length intervals and also covers equal endpoints. Section 4 of Goldston, Lee, Schettler and Suriajaya uses strictly positive differences and Theorem 1 assumes that conjecture. The September 9, 2026 journal abstract likewise treats it as a hypothesis. Odlyzko's 1987 paper reports numerical tests.",
+  "source_digest": "850bb65a35d843f0b6d5cc98e93c115cff1a0283b295e3406acf03220634ba85",
+  "target_id": "proposition"
+}
